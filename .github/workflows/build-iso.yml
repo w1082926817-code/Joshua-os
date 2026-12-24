@@ -26,12 +26,14 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             unzip live-build debootstrap xorriso squashfs-tools \
-            dosfstools mtools syslinux isolinux grub-pc-bin grub-efi-amd64-bin
+            dosfstools mtools syslinux isolinux grub-pc-bin \
+            grub-efi-amd64-bin debian-archive-keyring gnupg
 
       - name: Descomprimir y compilar Joshua OS
         run: |
           unzip -o joshua-os-builder.zip
           cd joshua-os-builder
+          sed -i 's|lb config \\|lb config \\\n  --mode debian \\\n  --mirror-bootstrap "http://deb.debian.org/debian/" \\\n  --mirror-chroot "http://deb.debian.org/debian/" \\\n  --mirror-chroot-security "http://security.debian.org/debian-security/" \\\n  --mirror-binary "http://deb.debian.org/debian/" \\\n  --mirror-binary-security "http://security.debian.org/debian-security/" \\\n  --keyring-packages debian-archive-keyring \\|' build_iso.sh
           chmod +x build_iso.sh scripts/test_qemu.sh
           find config/hooks -type f -name "*.chroot" -exec chmod +x {} + 2>/dev/null || true
           find config/includes.chroot/usr/local/bin -type f -exec chmod +x {} + 2>/dev/null || true
