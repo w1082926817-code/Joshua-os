@@ -31,7 +31,8 @@ jobs:
 
       - name: Descomprimir y compilar Joshua OS
         run: |
-          unzip -o joshua-os-builder.zip
+          unzip -o "joshua-os-builder (1).zip"
+
           cd joshua-os-builder
           sed -i 's|lb config \\|lb config \\\n  --mode debian \\\n  --mirror-bootstrap "http://deb.debian.org/debian/" \\\n  --mirror-chroot "http://deb.debian.org/debian/" \\\n  --mirror-chroot-security "http://security.debian.org/debian-security/" \\\n  --mirror-binary "http://deb.debian.org/debian/" \\\n  --mirror-binary-security "http://security.debian.org/debian-security/" \\\n  --keyring-packages debian-archive-keyring \\|' build_iso.sh
           chmod +x build_iso.sh scripts/test_qemu.sh
